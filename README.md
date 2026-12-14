@@ -1,17 +1,102 @@
-# gpuqa — GPU benchmark kanıtlarını bağımsız doğrulama aracı
+<!-- seikilos · Threnos Games -->
+```
+ᛊ ᛖ ᛁ ᚲ ᛁ ᛚ ᛟ ᛊ   ░▒▓  s e i k i l o s  ▓▒░   Threnos Games
+ᚠ ᚨ ᛁ ᚾ ░ 1 0 1 1 ░ ᚺ ᛟ ᛊ ᛟ ░ ⚡ ♨ ≋ ◴ ▓ ⟁ ↺ ⌬ ░ ᚢ ᚡ ░ 0 1 1 0 ░ ᛗ
+░ ᛞ ░ ᚲ ░ 0 ░ ᛁ ░ ⟁ ░ 1 ░ ᚨ ░ ◴ ░ ᛏ ░ 0 ░ ≋ ░ ᛒ ░ 1 ░ ♨ ░ ᚷ ░ 0 ░ ⚡
+```
 
-[![ci](https://github.com/threnosgames/gpuqa/actions/workflows/ci.yml/badge.svg)](https://github.com/threnosgames/gpuqa/actions/workflows/ci.yml)
+# ᛊᛖᛁᚲᛁᛚᛟᛊ ░ seikilos
+
+**Threnos Games** · iki düğümlü GPU ayar ve kanıt deposu · *two-node GPU tuning & evidence repo*
+
+[![ci](https://github.com/threnosgames/seikilos/actions/workflows/ci.yml/badge.svg)](https://github.com/threnosgames/seikilos/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.9%20%7C%203.11%20%7C%203.12-blue)](pyproject.toml)
 
-Bir GPU hızlanma iddiasını ("unlock sonrası 2× hızlandı") **kanıt dosyasından yeniden
-hesaplayarak** denetleyen küçük, bağımsız bir araç. Sıfır bağımlılık (yalnız Python standart
-kütüphanesi).
+> Eski adı `gpuqa`. Eski adres buraya yönlenir. · *Formerly `gpuqa`; the old URL redirects here.*
 
-> **Bu proje bir GPU unlock aracı değildir.** Hiçbir donanıma yazmaz, sürücü yüklemez, GPU
-> register'ı okumaz. Yalnız **ölçüm JSON dosyalarını** okur ve matematiğini denetler.
+## ⌬ Sembol haritası · Symbol map
 
-## Neden var
+| Sembol | Anlam | Meaning |
+|:---:|---|---|
+| ᛊᛖᛁᚲᛁᛚᛟᛊ | depo: seikilos | repository |
+| ᚠᚨᛁᚾᛟᚢ | düğüm **phainou** | node **phainou** |
+| ᚺᛟᛊᛟᚾ | düğüm **hoson** | node **hoson** |
+| ᚢᚡ | undervolt (uv) | undervolt (uv) |
+| ⚡ | güç sınırı / çekilen güç (W) | power limit / draw (W) |
+| ♨ | sıcaklık (°C) | temperature (°C) |
+| ≋ | fan | fan |
+| ◴ | çekirdek saati (MHz) | core clock (MHz) |
+| ▓ | yük (FurMark, oyun, GEMM) | load (FurMark, game, GEMM) |
+| ⟁ | V/F eğrisi | V/F curve |
+| ↺ | geri alma | rollback |
+| ⌬ | ölçüm / kanıt | measurement / evidence |
+
+## ᛗ Düğümler · Nodes
+
+| Kod | Rün | Kart (düz yazı) | Yuva | Not |
+|---|---|---|---|---|
+| `phainou` | ᚠᚨᛁᚾᛟᚢ | Zotac NVIDIA GeForce RTX 3090 Trinity (GA102, 24 GB) | PCIe 3.0 x16 | büyük düğüm · *large node* |
+| `hoson` | ᚺᛟᛊᛟᚾ | MSI NVIDIA GeForce RTX 3060 (GA106, 12 GB) | PCIe 3.0 x4 (yonga seti) | küçük düğüm · *small node* |
+
+Adlandırma kuralı · *Naming rule:* `<düğüm>-<iş>-v<sürüm>`, hep küçük harf ve tire.
+Örnek: `phainou-uv-v2`. Rünle: `ᚠᚨᛁᚾᛟᚢ·ᚢᚡ·ᛁᛁ` (sürüm, çizgi sayısıyla). Bütün adlar Seikilos şarkısının ilk dizesinden gelir: **Ὅσον ζῇς, φαίνου** (*hoson zēs, phainou*),
+"yaşadıkça parla". **phainou** ("parla") büyük düğüm, **hoson** ("yaşadıkça") küçük düğümdür.
+
+### ᛊ Köken · Origin
+
+**Seikilos Yazıtı**, Aydın'da (antik Tralleis) bulunmuş bir mezar taşıdır. Üzerinde notalarıyla
+birlikte günümüze tam olarak ulaşmış en eski şarkı yazılıdır (yaklaşık MS 1. yüzyıl). Şarkı kısaca "yaşadığın
+sürece parla, hayat kısa" der. Depo adı oradan gelir: ölçülen, kayda geçen ve yaşayan bir düzen.
+*The Seikilos epitaph, found near Tralles (Aydın, Türkiye), carries the oldest complete surviving
+song with its musical notation (c. 1st century AD). The repository is named after it.*
+
+## ᚢᚡ Ayar profilleri · Tuning profiles (`tuning/`)
+
+| Profil | Düğüm | ⟁ Eğri | ⚡ Güç | ≋ Fan | Durum |
+|---|---|---|---|---|---|
+| `phainou-uv-v2` | ᚠᚨᛁᚾᛟᚢ | stok eğri +105 MHz, **875 mV'ta 1800 MHz** tavan | %91 = 318,5 W | dokunulmaz (FanControl) | ✅ kalıcı, 14 Ara 2026 |
+| `hoson-uv-v1` | ᚺᛟᛊᛟᚾ | stok eğri +100 MHz, 1800 MHz tavan (~950 mV) | %88 = 149,6 W | dokunulmaz (FanControl) | ✅ kalıcı, 14 Ara 2026 |
+
+- `tuning/profiles/*.cfg`: MSI Afterburner `[Profile4]` bölümü. Fan alanları **boş**: Afterburner fana dokunmaz, fanları FanControl yönetir.
+- `tuning/profiles/*_vf.csv`: aynı eğrinin okunur hâli (mV, taban MHz, ofset, hedef MHz).
+- `tuning/scripts/afterburner_profil.py`: eğriyi kartın kendi `[Defaults]` eğrisinden üretir.
+- `tuning/scripts/uygula.ps1` / `geri_al.ps1`: yönetici PowerShell. ↺ geri alma kartları fabrika gücüne ve kayıtlı yedek profillere döndürür.
+
+> ⚠ Her kart farklıdır. Bu eğriler **bu iki kart** için ölçüldü. Başka kartta önce kısa FurMark ile kararlılığı ve ♨ sıcaklığı kontrol et. Sorumluluk kullanıcıdadır.
+
+## ⌬ Ölçümler · Measurements (14 Ara 2026)
+
+▓ FurMark 2 (Vulkan, 1900×1000) ve ▓ GTA oyun içi. ◴ ⚡ ♨ değerleri yük altındaki **son 60 saniyenin** ortalamasıdır; ♨max tüm koşunun en yükseğidir. Ham CSV'ler `tuning/measurements/raw/`, özet `tuning/measurements/summary.csv`.
+
+| Düğüm | Ayar | ▓ Yük | ♨max | ♨ son | ⚡ W | ◴ MHz | FurMark FPS |
+|---|---|---|---:|---:|---:|---:|---:|
+| ᚠᚨᛁᚾᛟᚢ | stok 350 W | FurMark, soğuk başlangıç | 75 | 73.8 | 349 | 1535 | 202 |
+| ᚠᚨᛁᚾᛟᚢ | v1 eğri 350 W (hatalı eğri) | FurMark 3 dk | 71 | 70.1 | 349 | 1385 | 186 |
+| ᚠᚨᛁᚾᛟᚢ | v2 eğri 350 W | FurMark 3 dk | 72 | 70.5 | 349 | 1590 | 201 |
+| ᚠᚨᛁᚾᛟᚢ | **phainou-uv-v2** (320 W adımı) | FurMark 3 dk | 69 | 69.0 | 319 | 1409 | **197** |
+| ᚠᚨᛁᚾᛟᚢ | v0 nvidia-smi 280 W + 1800 tavan | FurMark | 58 | 58.0 | 280 | 1138 | — |
+| ᚠᚨᛁᚾᛟᚢ | **phainou-uv-v2** | GTA oyun içi 5 dk | 54 | 51.9 | 193 | 1785 | — |
+| ᚠᚨᛁᚾᛟᚢ | **phainou-uv-v2** | GTA oyun içi 5 dk (2. koşu) | 55 | 51.3 | 186 | 1795 | — |
+| ᚺᛟᛊᛟᚾ | stok 170 W | FurMark, soğuk başlangıç | 67 | 67.0 | 170 | 1520 | —* |
+| ᚺᛟᛊᛟᚾ | **hoson-uv-v1** (150 W) | FurMark 3 dk | 57 | 56.1 | 150 | 1501 | **111** |
+| ᚺᛟᛊᛟᚾ | v1 eğri 160 W | FurMark 3 dk | 61 | 60.8 | 160 | 1551 | — |
+| ᚺᛟᛊᛟᚾ | v1 eğri 170 W | FurMark 3 dk | 64 | 64.0 | 170 | 1594 | 117 |
+| ᚺᛟᛊᛟᚾ | v0 nvidia-smi 150 W + 1800 tavan | FurMark | 57 | 56.7 | 150 | 1423 | — |
+
+\* Fabrika 170 W FurMark skor ekranı kayıtlı değil; karşılaştırma v1 eğri 170 W (117 FPS) ile.
+
+Özet · *Summary:*
+- ᚠᚨᛁᚾᛟᚢ: `phainou-uv-v2` fabrikaya göre **−%2,5 FPS**, **−30 W**, **−5 °C** (FurMark). Gerçek oyunda kart ~190 W'ta, ◴ 1785–1800 MHz tavanında, ♨ 55 °C altında kalır.
+- ᚺᛟᛊᛟᚾ: `hoson-uv-v1` 170 W'a göre **−%5 FPS**, **−20 W**, **−7 °C**.
+- v1 eğrisi hatalıydı (850 mV altı −250 MHz): güç sınırlı yükte stoktan düşük saat verdi. v2 bunu kartın stok eğrisinden üreterek düzeltti.
+- ≋ İki kartta da fanlar ayar boyunca değişmedi (FanControl profil özeti ölçüm öncesi ve sonrası aynı).
+
+---
+
+# ⌬ GEMM kanıt denetçisi · GEMM evidence auditor (`seikilos` Python paketi)
+
+## ▓ Neden var
 
 Bir hızlanma iddiasını doğrulamak için üç şey gerekir:
 
@@ -22,26 +107,26 @@ Bir hızlanma iddiasını doğrulamak için üç şey gerekir:
    hızlandırır; **kontrol yolları düz kalmalıdır**. Saat artışı veya ölçüm gürültüsü ise
    beş yolu birlikte kaydırır. Kontroller düz kalmıyorsa iddia zayıftır.
 
-gpuqa bu üç kontrolü otomatikleştirir ve her sayıyı hangi dosyadan aldığını gösterir.
+seikilos bu üç kontrolü otomatikleştirir ve her sayıyı hangi dosyadan aldığını gösterir.
 
-## Kurulum
+## ⚙ Kurulum
 
     python -m pip install -e .
 
 Python 3.9+ yeterli. Harici paket gerekmez.
 
-## Kullanım
+## ▓ Kullanım
 
 ### 1. Bir ölçüm dosyasını denetle
 
-    python -m gpuqa validate fixtures/stock.json
+    python -m seikilos validate fixtures/stock.json
 
 Temiz dosya için çıkış kodu **0**, sorun bulursa **1**. Aritmetik uyuşmazlığı, fiziksel olarak
 imkânsız TFLOPS ve zayıf NVML örneklemesi ayrı ayrı raporlanır.
 
 ### 2. TFLOPS'u sıfırdan hesapla
 
-    python -m gpuqa recompute fixtures/unlocked.json
+    python -m seikilos recompute fixtures/unlocked.json
 
     yol               rol              ms   JSON TF  yeniden TF     fark
     fp16_fp32acc      primary       3.067     44.81       44.81   +0.002
@@ -49,18 +134,18 @@ imkânsız TFLOPS ve zayıf NVML örneklemesi ayrı ayrı raporlanır.
 
 ### 3. Stok ve unlock koşumlarını karşılaştır
 
-    python -m gpuqa compare --stok fixtures/stock.json --unlock fixtures/unlocked.json
+    python -m seikilos compare --stok fixtures/stock.json --unlock fixtures/unlocked.json
 
 Markdown rapor üretir: yol bazında oranlar, kontrol gruplarının durumu, "ayırt edici mi"
 hükmü ve uyaranlar (ortam farkı, farklı boot vb.).
 
 Birden fazla unlock koşumu verilebilir:
 
-    python -m gpuqa compare --stok fixtures/stock.json --unlock fixtures/unlocked.json --unlock fixtures/unlocked.json
+    python -m seikilos compare --stok fixtures/stock.json --unlock fixtures/unlocked.json --unlock fixtures/unlocked.json
 
 JSON çıktısı için: `--json-out sonuc.json`
 
-## Kontrol grubu mantığı
+## ⟁ Kontrol grubu mantığı
 
 | Yol türü | Örnek | Unlock'tan beklenen |
 |---|---|---|
@@ -72,7 +157,7 @@ tüm kontrol yolları ±%10 içinde düz kalmış*. Aksi halde "ayırt edici de�
 
 Bu, "GPU saatim arttı" veya "ölçüm gürültüsü" açıklamalarını dışlar.
 
-## JSON şeması
+## ⌬ JSON şeması
 
 `schema/benchmark.schema.json` (JSON Schema 2020-12). Zorunlu üst düzey alanlar:
 `provenance`, `tool`, `tool_version`, `label`, `timestamp`, `protocol`, `results`.
@@ -83,17 +168,17 @@ Her `results[]` kaydı: `ad`, `rol` (`primary`/`control`), `flop`, `sure_ms.medy
 `provenance` alanı `measured` / `fixture` / `simulated` olabilir. **Gerçek raporlarda yalnız
 `measured` kabul edilmelidir.**
 
-## Fixture'lar
+## ⌬ Fixture'lar
 
 | Dosya | İçerik |
 |---|---|
 | `fixtures/stock.json` | RTX 3060, unlock öncesi gerçek ölçüm (5 yol) |
 | `fixtures/unlocked.json` | Aynı makine, unlock sonrası gerçek ölçüm (5 yol) |
 | `fixtures/corrupt_impossible.json` | **Kasıtlı bozuk**: 1396 TFLOPS. Negatif test için |
-| `fixtures/rtx3090/stock.json` | RTX 3090, unlock öncesi gerçek ölçüm (300 tur) |
-| `fixtures/rtx3090/unlocked-set2.json`, `unlocked-set3.json` | Aynı makine, unlock sonrası iki gerçek ölçüm (300 tur) |
-| `fixtures/rtx3090/unlocked-twocard.json` | 3090, ikinci kart takılıyken, unlock sonrası (300 tur) |
-| `fixtures/rtx3060-ikikart/unlocked.json` | 3060, ikinci kart olarak (x4), unlock sonrası (300 tur) |
+| `fixtures/phainou/stock.json` | RTX 3090, unlock öncesi gerçek ölçüm (300 tur) |
+| `fixtures/phainou/unlocked-set2.json`, `unlocked-set3.json` | Aynı makine, unlock sonrası iki gerçek ölçüm (300 tur) |
+| `fixtures/phainou/unlocked-twocard.json` | 3090, ikinci kart takılıyken, unlock sonrası (300 tur) |
+| `fixtures/hoson-ikikart/unlocked.json` | 3060, ikinci kart olarak (x4), unlock sonrası (300 tur) |
 
 Fixture'lar gerçek ölçümlerdir; hostname ve yerel DLL yolları temizlenmiştir.
 Üretici betik: `tools/make-fixtures.js`.
@@ -111,15 +196,15 @@ BF16/FP32acc 1,80× bulundu. TF32 için eş protokollü stok ölçümü eksik.
 | fp16_fp16acc (kontrol) | 47.89 | 48.58 | ×1.014 |
 | fp32 (kontrol) | 7.85 | 8.00 | ×1.019 |
 
-## İkinci örnek: RTX 3090 (GA102) — 8 Aralık 2026
+## ᚠᚨᛁᚾᛟᚢ İkinci örnek: phainou · RTX 3090 (GA102) — 8 Aralık 2026
 
 Zotac RTX 3090 Trinity · ASUS TUF B360-PRO GAMING (BIOS 3101) · i7-9700KF · PCIe 3.0 x16 ·
 sürücü 610.88 · VBIOS 94.02.42.80.1f · güç sınırı 350 W · nv-uefi-unlocker v2.2.1.
 Stok ve unlock aynı betik, aynı protokol: 4096³, **300 tur**, 5 ısınma. Bu kez protokol eşit.
 
-    python -m gpuqa validate --strict --max-tflops 285 fixtures/rtx3090/*.json
-    python -m gpuqa compare --stok fixtures/rtx3090/stock.json \
-        --unlock fixtures/rtx3090/unlocked-set2.json --unlock fixtures/rtx3090/unlocked-set3.json
+    python -m seikilos validate --strict --max-tflops 285 fixtures/phainou/*.json
+    python -m seikilos compare --stok fixtures/phainou/stock.json \
+        --unlock fixtures/phainou/unlocked-set2.json --unlock fixtures/phainou/unlocked-set3.json
 
 | Yol | Stok | Unlock (set 2 / set 3) | Oran |
 |---|---:|---:|---|
@@ -142,7 +227,7 @@ Notlar (gizlenmeden):
 - Bu anakart (ASUS TUF B360-PRO GAMING) için bilinen ilk kayıt: siyah ekran ya da donma olmadı.
 - Hız güç tavanında sınırlı: en çok ~282 W ölçüldü, sınır 350 W.
 
-### İki kart birlikte: RTX 3090 + RTX 3060 — 9 Aralık 2026
+### ᚠᚨᛁᚾᛟᚢ + ᚺᛟᛊᛟᚾ İki kart birlikte: phainou (RTX 3090) + hoson (RTX 3060) — 9 Aralık 2026
 
 Aynı makineye ikinci kart olarak MSI RTX 3060 (GA106) takıldı: PCIe 3.0 x4, ayrı PSU.
 `tx-select-bdf.txt` işareti olmadan v2.2.1 iki kartı tek açılışta sırayla işledi. Açılış kaydı:
@@ -160,8 +245,8 @@ Aynı açılışta iki kart da ölçüldü (300 tur). Kart `CUDA_DEVICE_ORDER=PC
 hep 0 numaralı kartı okuyordu; `1.0.1-mgpu` kopyası ölçülen kartı okur, GEMM kodu aynıdır.
 Her dosyada kart adı ve PCIe genişliği testle doğrulanır.
 
-    python -m gpuqa compare --stok fixtures/rtx3090/stock.json --unlock fixtures/rtx3090/unlocked-twocard.json
-    python -m gpuqa compare --stok fixtures/stock.json --unlock fixtures/rtx3060-ikikart/unlocked.json
+    python -m seikilos compare --stok fixtures/phainou/stock.json --unlock fixtures/phainou/unlocked-twocard.json
+    python -m seikilos compare --stok fixtures/stock.json --unlock fixtures/hoson-ikikart/unlocked.json
 
 | Yol | 3090 stok | 3090 unlock (iki kart) | Oran | 3060 stok* | 3060 unlock (iki kart, x4) | Oran |
 |---|---:|---:|---|---:|---:|---|
@@ -176,26 +261,26 @@ Hüküm: iki kart için de **ayırt edici: EVET**, kontrol yolları düz.
 - İkinci kart 3090'ın kazancını düşürmedi: tek kartlı ölçümle (×1,67–1,93) aynı aralık.
 - 3060'ın x4 bağlantısı GEMM hızını etkilemedi: hesap kartın içinde döner, veri yolu kullanılmaz.
 - \* **3060 stok değeri bu makinede değil.** Aynı kartın (aynı VBIOS) Ekim ölçümü: başka
-  anakart, PCIe x16, sürücü 621.01. gpuqa sürücü farkını uyarı olarak yazar. Bu makinede
+  anakart, PCIe x16, sürücü 621.01. seikilos sürücü farkını uyarı olarak yazar. Bu makinede
   ayrı bir kilitsiz 3060 ölçümü planlanmıyor; kontrol yollarının düz kalması (×0,99 / ×1,04)
   oranın sürücü ya da saat farkından gelmediğini destekler.
 
-## Testler
+## ✓ Testler
 
     python -m unittest discover -s tests -v
 
 66 test: yükleme/şema, yeniden hesap, makulluk, karşılaştırma, kontrol grubu mantığı,
 rapor üretimi ve kişisel veri temizliği.
 
-## Neyi yapmaz
+## ⊘ Neyi yapmaz
 
 - Donanıma yazmaz, GPU register'ı okumaz, sürücü yüklemez.
 - Ölçüm **yapmaz**; yalnız var olan ölçüm dosyalarını denetler.
 - Vendor firmware, imza, USB imajı veya özel anahtar **içermez**.
 - Bir unlock'un kalıcı olduğunu kanıtlamaz; yalnız verilen koşumların matematiğini denetler.
-- Oyun FPS'i veya LLM token/s hızını ölçmez.
+- Oyun FPS'i veya LLM token/s hızını ölçmez (ayar ölçümleri `tuning/` altında, ayrı tutulur).
 
-## Yöntem sınırları
+## ⚠ Yöntem sınırları
 
 - **Oturum kimliği:** Araç koşum tarihlerini karşılaştırır. Aynı tarihte birden çok
   açılış gerçekleşebileceği için oturum kimliği ayrıca doğrulanmalıdır.
@@ -206,15 +291,15 @@ rapor üretimi ve kişisel veri temizliği.
 - **TF32 tek referans:** Bir stok baseline'da tf32 yolu yoksa oran hesaplanamaz; araç bunu
   "yalnız unlock'ta olan yollar" olarak listeler.
 
-## Lisans
+## § Lisans · License
 
 MIT — bkz. LICENSE.
 
 ---
 
-## Usage and Methodology (English)
+## ⌬ Usage and Methodology (English)
 
-**gpuqa does not measure anything.** It reads already-captured GPU GEMM benchmark
+**seikilos does not measure anything.** It reads already-captured GPU GEMM benchmark
 JSON files and audits their arithmetic, plausibility and comparison logic. It
 never touches hardware, loads a driver, reads GPU registers, or runs a kernel.
 Zero third-party dependencies (Python standard library only).
@@ -228,15 +313,15 @@ A speed-up claim ("unlock gave 2x") is only defensible if three things hold:
 3. **The comparison is fair** — control paths must stay flat, and stock/unlock runs
    must share protocol, driver, VBIOS and boot.
 
-gpuqa checks all three and refuses to reduce a result to a single flattering ratio.
+seikilos checks all three and refuses to reduce a result to a single flattering ratio.
 
 ### Install and run
 
-    git clone https://github.com/threnosgames/gpuqa
-    cd gpuqa
-    python -m gpuqa validate  fixtures/stock.json
-    python -m gpuqa recompute fixtures/unlocked.json
-    python -m gpuqa compare   --stok fixtures/stock.json --unlock fixtures/unlocked.json
+    git clone https://github.com/threnosgames/seikilos
+    cd seikilos
+    python -m seikilos validate  fixtures/stock.json
+    python -m seikilos recompute fixtures/unlocked.json
+    python -m seikilos compare   --stok fixtures/stock.json --unlock fixtures/unlocked.json
 
 No installation step is required: every subcommand runs from the repository root
 with the standard library alone. Python 3.9, 3.11 and 3.12 are tested in CI.
@@ -269,7 +354,7 @@ synthetic data off as a real measurement.
 
 ### Warnings that matter
 
-gpuqa emits an explicit warning when the two sides are not comparable:
+seikilos emits an explicit warning when the two sides are not comparable:
 
 - stock and unlocked runs come from **different boots/dates**
 - **different driver**, **VBIOS** or GPU name
@@ -295,9 +380,9 @@ ratio range, plus the effective control tolerance.
   internally consistent, physically plausible and fairly compared.
 - It does not measure, does not benchmark, and does not modify any system.
 
-### Second example: RTX 3090 (GA102)
+### ᚠᚨᛁᚾᛟᚢ Second example: phainou · RTX 3090 (GA102)
 
-`fixtures/rtx3090/` holds a real stock run and two real unlocked runs from a Zotac
+`fixtures/phainou/` holds a real stock run and two real unlocked runs from a Zotac
 RTX 3090 on an ASUS TUF B360-PRO GAMING (driver 610.88, nv-uefi-unlocker v2.2.1),
 all at the same protocol (4096³, 300 iterations). Primary paths rose ×1.67–1.93
 while both control paths stayed within ±10 % (discriminative: yes). Run `validate`
@@ -306,4 +391,17 @@ above the 100 TF default chosen for the RTX 3060. A two-card boot (3090 + 3060) 
 9 Dec 2026 completed the unlock transaction on both cards; GEMM runs in the same
 boot gave ×1.77–1.93 on the 3090 and ×1.87–2.10 on the 3060 (PCIe 3.0 x4) with flat
 control paths. The 3060 stock reference is the same card measured in October on
-another board and driver; gpuqa reports the driver difference.
+another board and driver; seikilos reports the driver difference.
+
+### ᚢᚡ Tuning profiles (English)
+
+`tuning/` holds the two undervolt profiles running on the Threnos Games workstation since 14 Dec 2026.
+`phainou-uv-v2` (RTX 3090): stock V/F curve +105 MHz, capped at 1800 MHz from 875 mV, power limit 91 % (318.5 W).
+`hoson-uv-v1` (RTX 3060): stock curve +100 MHz, 1800 MHz cap, power limit 88 % (149.6 W).
+Fan fields are left empty so MSI Afterburner never touches the fans; FanControl owns them.
+FurMark: phainou −2.5 % FPS for −30 W and −5 °C vs stock; hoson −5 % FPS for −20 W and −7 °C vs 170 W.
+In-game (GTA, 5 min) phainou stays near 190 W, 1785–1800 MHz, under 55 °C.
+Raw nvidia-smi logs are in `tuning/measurements/raw/`. Every card differs: validate stability on your own hardware.
+
+---
+**Threnos Games** · ᛊᛖᛁᚲᛁᛚᛟᛊ · github.com/threnosgames/seikilos

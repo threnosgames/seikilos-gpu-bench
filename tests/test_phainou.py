@@ -5,15 +5,15 @@ import json
 import unittest
 from pathlib import Path
 
-from gpuqa.compare import compare, discriminates
-from gpuqa.model import check_arithmetic, check_plausibility, load_benchmark
+from seikilos.compare import compare, discriminates
+from seikilos.model import check_arithmetic, check_plausibility, load_benchmark
 
 KOK = Path(__file__).resolve().parent.parent
-D = KOK / "fixtures" / "rtx3090"
+D = KOK / "fixtures" / "phainou"
 STOK = D / "stock.json"
 UNLOCKS = [D / "unlocked-set2.json", D / "unlocked-set3.json"]
 IKIKART_3090 = D / "unlocked-twocard.json"
-IKIKART_3060 = KOK / "fixtures" / "rtx3060-ikikart" / "unlocked.json"
+IKIKART_3060 = KOK / "fixtures" / "hoson-ikikart" / "unlocked.json"
 STOK_3060 = KOK / "fixtures" / "stock.json"
 HEPSI = [STOK, *UNLOCKS, IKIKART_3090, IKIKART_3060]
 

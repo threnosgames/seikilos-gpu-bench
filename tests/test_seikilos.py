@@ -1,5 +1,5 @@
-# gpuqa testleri: yeniden hesap, makulluk kontrolu, karsilastirma ve kontrol grubu mantigi.
-"""Unit tests for gpuqa."""
+# seikilos testleri: yeniden hesap, makulluk kontrolu, karsilastirma ve kontrol grubu mantigi.
+"""Unit tests for seikilos."""
 
 import json
 import os
@@ -7,14 +7,14 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from gpuqa.compare import (
+from seikilos.compare import (
     compare,
     control_verdict,
     discriminates,
     environment_mismatches,
     same_boot,
 )
-from gpuqa.model import (
+from seikilos.model import (
     Benchmark,
     BenchmarkError,
     PathResult,
@@ -23,7 +23,7 @@ from gpuqa.model import (
     check_plausibility,
     load_benchmark,
 )
-from gpuqa.report import render_markdown
+from seikilos.report import render_markdown
 
 KOK = Path(__file__).resolve().parent.parent
 FIXTURES = KOK / "fixtures"

@@ -4,8 +4,8 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 const KULLANICI = path.basename(os.homedir());
-const LAB = "D:\\AI_Cluster\\Games\\_gecici\\rtx3060-gpu-unlock-lab\\";
-const OUT = path.join(LAB, 'gpuqa', 'fixtures');
+const LAB = process.env.SEIKILOS_LAB || process.argv[2];  // olcum laboratuvari klasoru (yerel yol depoya yazilmaz)
+const OUT = path.join(process.cwd(), "fixtures");
 
 function scrub(o) {
   if (Array.isArray(o)) return o.map(scrub);

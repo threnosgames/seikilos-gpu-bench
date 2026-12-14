@@ -1,10 +1,10 @@
-# Contributing to gpuqa
+# Contributing to seikilos
 
-Thanks for helping. gpuqa is small on purpose — please keep it that way.
+Thanks for helping. seikilos is small on purpose — please keep it that way.
 
 ## Ground rules
 
-1. **gpuqa never measures anything.** It reads benchmark JSON and audits it. A pull
+1. **seikilos never measures anything.** It reads benchmark JSON and audits it. A pull
    request that adds hardware access, driver loading, CUDA/NVML calls or network
    access will be declined. The only permitted imports are the Python standard library.
 2. **No new runtime dependencies.** `pyproject.toml` must keep `dependencies = []`.
@@ -19,8 +19,8 @@ Thanks for helping. gpuqa is small on purpose — please keep it that way.
 
 ## Development setup
 
-    git clone https://github.com/threnosgames/gpuqa
-    cd gpuqa
+    git clone https://github.com/threnosgames/seikilos
+    cd seikilos
     python -m unittest discover -s tests -v
 
 Python 3.9, 3.11 and 3.12 are all supported and tested in CI. There is nothing to
@@ -30,9 +30,9 @@ install: the project uses the standard library only.
 
 - [ ] `python -m unittest discover -s tests -v` passes locally
 - [ ] New behaviour has a hardware-independent test
-- [ ] `python -m gpuqa validate fixtures/stock.json` still exits 0
-- [ ] `python -m gpuqa validate fixtures/corrupt_impossible.json` still exits 1
-- [ ] `python -m gpuqa compare --stok fixtures/stock.json --unlock fixtures/unlocked.json` still exits 0
+- [ ] `python -m seikilos validate fixtures/stock.json` still exits 0
+- [ ] `python -m seikilos validate fixtures/corrupt_impossible.json` still exits 1
+- [ ] `python -m seikilos compare --stok fixtures/stock.json --unlock fixtures/unlocked.json` still exits 0
 - [ ] No personal data added
 - [ ] `CHANGELOG.md` updated under `Unreleased`
 

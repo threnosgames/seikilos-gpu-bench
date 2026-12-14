@@ -131,10 +131,10 @@ def _cmd_compare(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="gpuqa",
+        prog="seikilos",
         description="GPU GEMM benchmark kanitlarini bagimsiz dogrula ve karsilastir.",
     )
-    p.add_argument("--version", action="version", version=f"gpuqa {__version__}")
+    p.add_argument("--version", action="version", version=f"seikilos {__version__}")
     sub = p.add_subparsers(dest="komut", required=True)
 
     v = sub.add_parser("validate", help="JSON'u dogrula, aritmetigi ve makullugu kontrol et")

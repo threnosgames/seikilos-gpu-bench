@@ -1,5 +1,5 @@
-# gpuqa v0.2 testleri: coklu stok baseline, kontrol toleransi, protokol ve provenance.
-"""Tests for gpuqa 0.2 additions (hardware-independent)."""
+# seikilos v0.2 testleri: coklu stok baseline, kontrol toleransi, protokol ve provenance.
+"""Tests for seikilos 0.2 additions (hardware-independent)."""
 
 import copy
 import json
@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from gpuqa.compare import (
+from seikilos.compare import (
     DEFAULT_CONTROL_TOLERANCE,
     compare,
     control_verdict,
@@ -16,8 +16,8 @@ from gpuqa.compare import (
     protocol_mismatches,
     provenance_problems,
 )
-from gpuqa.model import load_benchmark
-from gpuqa.report import render_markdown
+from seikilos.model import load_benchmark
+from seikilos.report import render_markdown
 
 KOK = Path(__file__).resolve().parent.parent
 FIXTURES = KOK / "fixtures"
@@ -238,7 +238,7 @@ class TestCliDavranis(unittest.TestCase):
         return fh.name
 
     def test_strict_provenance_hata_verir(self):
-        from gpuqa.cli import main
+        from seikilos.cli import main
 
         ham = json.loads(STOK.read_text(encoding="utf-8"))
         ham["provenance"] = "simulated"
@@ -247,7 +247,7 @@ class TestCliDavranis(unittest.TestCase):
         self.assertEqual(main(["validate", yol, "--strict"]), 1)
 
     def test_compare_measured_olmayani_reddeder(self):
-        from gpuqa.cli import main
+        from seikilos.cli import main
 
         ham = json.loads(STOK.read_text(encoding="utf-8"))
         ham["provenance"] = "simulated"
@@ -260,7 +260,7 @@ class TestCliDavranis(unittest.TestCase):
         )
 
     def test_coklu_stok_cli_kabul_eder(self):
-        from gpuqa.cli import main
+        from seikilos.cli import main
 
         self.assertEqual(
             main(["compare", "--stok", str(STOK), "--stok", str(STOK),
@@ -269,7 +269,7 @@ class TestCliDavranis(unittest.TestCase):
         )
 
     def test_json_kontrol_hukmu_toleransi_kullanir(self):
-        from gpuqa.cli import main
+        from seikilos.cli import main
 
         with tempfile.TemporaryDirectory() as dizin:
             yol = Path(dizin) / "report.json"

@@ -41,4 +41,4 @@ jobs:
             NOTES=/tmp/notes.md
           fi
           test -s "$NOTES" || { echo "Surum notu bos: $TAG" >&2; exit 1; }
-          gh release create "$TAG" --target "$GITHUB_SHA" --title "gpuqa $VER" --notes-file "$NOTES"
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "seikilos $VER" --notes-file "$NOTES"

@@ -1,8 +1,12 @@
 # Security Policy
 
-## What gpuqa is
+## What seikilos is
 
-gpuqa is a **read-only analysis tool**. It parses JSON files and prints reports.
+> The `seikilos` Python package is read-only. The PowerShell scripts under `tuning/scripts/` are
+> different: they run as administrator and change MSI Afterburner profiles, power limits and a
+> logon task. Read them before running; `geri_al.ps1` restores the backup they take.
+
+seikilos is a **read-only analysis tool**. It parses JSON files and prints reports.
 It does not:
 
 - measure or benchmark anything
@@ -38,7 +42,7 @@ Please **do not open a public issue** for a security problem. Contact the mainta
 privately through the GitHub profile linked on the repository
 (https://github.com/threnosgames). Include:
 
-- affected version (`python -m gpuqa --version`)
+- affected version (`python -m seikilos --version`)
 - a minimal reproduction
 - the impact you believe it has
 
@@ -47,7 +51,7 @@ with you.
 
 ## Out of scope
 
-- gpuqa is not a sandbox and does not defend against a malicious local user
+- seikilos is not a sandbox and does not defend against a malicious local user
 - "wrong" results caused by fabricated input data — that is what `provenance` and
   `--strict` exist to surface, and it is a data problem, not a code vulnerability
-- running gpuqa with elevated privileges (it never needs them)
+- running seikilos with elevated privileges (it never needs them)

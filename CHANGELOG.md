@@ -5,6 +5,25 @@ Format follows Keep a Changelog, and this project adheres to Semantic Versioning
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-14
+
+### Changed
+
+- **Repository renamed `gpuqa` → `seikilos`** (Threnos Games). Python package and CLI are now
+  `seikilos` (`python -m seikilos ...`). Node code names: `phainou` = RTX 3090, `hoson` = RTX 3060.
+  Fixture folders moved: `fixtures/rtx3090` → `fixtures/phainou`,
+  `fixtures/rtx3060-ikikart` → `fixtures/hoson-ikikart`. Test files renamed to match.
+- README rewritten (Turkish + English) with a rune header, symbol map and node table.
+- `tools/make-fixtures.js` no longer contains a local lab path; pass it as an argument or `SEIKILOS_LAB`.
+
+### Added
+
+- `tuning/`: undervolt profiles `phainou-uv-v2` (stock curve +105 MHz, 1800 MHz from 875 mV,
+  318.5 W) and `hoson-uv-v1` (+100 MHz, 1800 MHz cap, 149.6 W) as MSI Afterburner `[Profile4]`
+  sections and readable V/F CSVs; profile generator; apply and rollback scripts.
+- `tuning/measurements/`: FurMark 2 (Vulkan) power sweeps and in-game (GTA) nvidia-smi logs
+  from 14 Dec 2026, with a summary table.
+
 ## [0.2.2] - 2026-12-09
 
 ### Added
