@@ -23,7 +23,7 @@ Format follows Keep a Changelog, and this project adheres to Semantic Versioning
 - `tools/tuning/`: MSI Afterburner `[Profile4]` generator, apply and rollback scripts.
 - README in four languages: Turkish, English (`README.en.md`), Simplified Chinese (`README.zh-CN.md`), Russian (`README.ru.md`).
 - Per-card unlock results, undervolt profiles and measurements moved to their own repositories:
-  [phainou](https://github.com/threnosgames/phainou) (RTX 3090) and [hoson](https://github.com/threnosgames/hoson) (RTX 3060).
+  [phainou](https://github.com/threnosgames/phainou-rtx3090-unlock) (RTX 3090) and [hoson](https://github.com/threnosgames/hoson-rtx3060-unlock) (RTX 3060).
 - No NVIDIA firmware, unlocker binaries or boot backups are included.
 
 ## [0.2.2] - 2026-12-09

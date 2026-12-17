@@ -9,7 +9,7 @@
 
 **Threnos Games** · GPU ölçüm ve kanıt denetimi · *GPU measurement and evidence audit*
 
-[![ci](https://github.com/threnosgames/seikilos/actions/workflows/ci.yml/badge.svg)](https://github.com/threnosgames/seikilos/actions/workflows/ci.yml)
+[![ci](https://github.com/threnosgames/seikilos-gpu-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/threnosgames/seikilos-gpu-bench/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.9%20%7C%203.11%20%7C%203.12-blue)](pyproject.toml)
 
@@ -21,7 +21,7 @@
 
 | Sembol | Anlam | Meaning |
 |:---:|---|---|
-| ᛊᛖᛁᚲᛁᛚᛟᛊ | depo: seikilos | repository |
+| ᛊᛖᛁᚲᛁᛚᛟᛊ | depo: seikilos-gpu-bench | repository |
 | ᚠᚨᛁᚾᛟᚢ | düğüm **phainou** | node **phainou** |
 | ᚺᛟᛊᛟᚾ | düğüm **hoson** | node **hoson** |
 | ᚢᚡ | undervolt (uv) | undervolt (uv) |
@@ -49,16 +49,19 @@
 | `hoson` | ᚺᛟᛊᛟᚾ | MSI NVIDIA GeForce RTX 3060 (GA106, 12 GB) | PCIe 3.0 x4 (yonga seti) | küçük düğüm · *small node* |
 
 Adlandırma kuralı · *Naming rule:* `<düğüm>-<iş>-v<sürüm>`, hep küçük harf ve tire.
-Örnek: `phainou-uv-v2`. Rünle: `ᚠᚨᛁᚾᛟᚢ·ᚢᚡ·ᛁᛁ` (sürüm, çizgi sayısıyla). Bütün adlar Seikilos şarkısının ilk dizesinden gelir: **Ὅσον ζῇς, φαίνου** (*hoson zēs, phainou*),
-"yaşadıkça parla". **phainou** ("parla") büyük düğüm, **hoson** ("yaşadıkça") küçük düğümdür.
+Örnek: `phainou-uv-v2`. Rünle: `ᚠᚨᛁᚾᛟᚢ·ᚢᚡ·ᛁᛁ` (sürüm, çizgi sayısıyla).
 
-### ᛊ Köken · Origin
+## ᛟ Adın anlamı · Name meaning
 
-**Seikilos Yazıtı**, Aydın'da (antik Tralleis) bulunmuş bir mezar taşıdır. Üzerinde notalarıyla
-birlikte günümüze tam olarak ulaşmış en eski şarkı yazılıdır (yaklaşık MS 1. yüzyıl). Şarkı kısaca "yaşadığın
-sürece parla, hayat kısa" der. Depo adı oradan gelir: ölçülen, kayda geçen ve yaşayan bir düzen.
-*The Seikilos epitaph, found near Tralles (Aydın, Türkiye), carries the oldest complete surviving
-song with its musical notation (c. 1st century AD). The repository is named after it.*
+Üç depo da adını **Seikilos Yazıtı**'ndan alır. Bu mezar taşı Aydın'da, antik Tralleis yakınında bulundu. Üzerinde, notalarıyla birlikte günümüze tam olarak ulaşmış en eski şarkı yazılıdır (yaklaşık MS 1. yüzyıl). Şarkının ilk dizesi **Ὅσον ζῇς, φαίνου** (*hoson zēs, phainou*): "yaşadıkça parla".
+
+| Depo | Sözcük | Anlamı | İçerik |
+|---|---|---|---|
+| **seikilos-gpu-bench** ← | Seikilos | taşı yazdıran kişinin adı | GPU ölçüm ve kanıt denetimi araçları |
+| [phainou-rtx3090-unlock](https://github.com/threnosgames/phainou-rtx3090-unlock) | φαίνου · phainou | "parla" | RTX 3090, güçlü kart |
+| [hoson-rtx3060-unlock](https://github.com/threnosgames/hoson-rtx3060-unlock) | ὅσον · hoson | "yaşadıkça, süresince" | RTX 3060 |
+
+Ad bir kayıt düzenini anlatır: ölçülen, yazıya geçen ve kalan.
 
 ## ᛗ Düğüm depoları · Node repositories
 
@@ -67,8 +70,8 @@ Bu depo onların ortak denetim aracını ve ölçüm betiklerini taşır.
 
 | Depo | Kart | ᚢ Kilit açma (asıl yollar) | ᚢᚡ Profil |
 |---|---|---|---|
-| [ᚠᚨᛁᚾᛟᚢ phainou](https://github.com/threnosgames/phainou) | RTX 3090 (GA102) | ×1,71–1,93, kontroller düz | `phainou-uv-v2` · 318,5 W |
-| [ᚺᛟᛊᛟᚾ hoson](https://github.com/threnosgames/hoson) | RTX 3060 (GA106) | ×1,73–2,05, kontroller düz | `hoson-uv-v1` · 149,6 W |
+| [ᚠᚨᛁᚾᛟᚢ phainou](https://github.com/threnosgames/phainou-rtx3090-unlock) | RTX 3090 (GA102) | ×1,71–1,93, kontroller düz | `phainou-uv-v2` · 318,5 W |
+| [ᚺᛟᛊᛟᚾ hoson](https://github.com/threnosgames/hoson-rtx3060-unlock) | RTX 3060 (GA106) | ×1,73–2,05, kontroller düz | `hoson-uv-v1` · 149,6 W |
 
 ## ⚙ Ortak araçlar · Shared tools (`tools/`)
 
@@ -308,7 +311,7 @@ seikilos checks all three and refuses to reduce a result to a single flattering 
 
 ### Install and run
 
-    git clone https://github.com/threnosgames/seikilos
+    git clone https://github.com/threnosgames/seikilos-gpu-bench
     cd seikilos
     python -m seikilos validate  fixtures/stock.json
     python -m seikilos recompute fixtures/unlocked.json
@@ -385,4 +388,4 @@ control paths. The 3060 stock reference is the same card measured in October on
 another board and driver; seikilos reports the driver difference.
 
 ---
-**Threnos Games** · ᛊᛖᛁᚲᛁᛚᛟᛊ · github.com/threnosgames/seikilos
+**Threnos Games** · ᛊᛖᛁᚲᛁᛚᛟᛊ · github.com/threnosgames/seikilos-gpu-bench

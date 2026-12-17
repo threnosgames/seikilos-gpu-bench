@@ -19,7 +19,7 @@ Thanks for helping. seikilos is small on purpose — please keep it that way.
 
 ## Development setup
 
-    git clone https://github.com/threnosgames/seikilos
+    git clone https://github.com/threnosgames/seikilos-gpu-bench
     cd seikilos
     python -m unittest discover -s tests -v
 

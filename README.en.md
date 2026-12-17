@@ -17,7 +17,7 @@
 
 | Symbol | Meaning |
 |:---:|---|
-| ᛊᛖᛁᚲᛁᛚᛟᛊ | repository: seikilos |
+| ᛊᛖᛁᚲᛁᛚᛟᛊ | repository: seikilos-gpu-bench |
 | ᚠᚨᛁᚾᛟᚢ | node **phainou** (RTX 3090) |
 | ᚺᛟᛊᛟᚾ | node **hoson** (RTX 3060) |
 | ᚢ | Tensor unlock |
@@ -44,12 +44,17 @@
 
 Naming rule: `<node>-<task>-v<version>`, lower case with hyphens, e.g. `phainou-uv-v2`.
 
-### ᛊ Origin
+## ᛟ Name meaning
 
-The **Seikilos epitaph** is a tombstone found near Tralles (today Aydın, Türkiye). It carries the
-oldest complete surviving song together with its musical notation (c. 1st century AD). Its first
-line is **Ὅσον ζῇς, φαίνου** (*hoson zēs, phainou*), "while you live, shine". The node names come
-from that line: **phainou** ("shine") is the large node, **hoson** ("while") the small one.
+All three repositories take their names from the **Seikilos epitaph**. This tombstone was found in Aydın, near ancient Tralles. It carries the oldest complete surviving song with its musical notation (c. 1st century AD). The first line of the song is **Ὅσον ζῇς, φαίνου** (*hoson zēs, phainou*): "while you live, shine".
+
+| Repository | Word | Meaning | Contents |
+|---|---|---|---|
+| **seikilos-gpu-bench** ← | Seikilos | the man who had the stone inscribed | GPU measurement and evidence audit tools |
+| [phainou-rtx3090-unlock](https://github.com/threnosgames/phainou-rtx3090-unlock) | φαίνου · phainou | "shine" | RTX 3090, the stronger card |
+| [hoson-rtx3060-unlock](https://github.com/threnosgames/hoson-rtx3060-unlock) | ὅσον · hoson | "while, as long as" | RTX 3060 |
+
+The names describe a record: measured, written down, kept.
 
 ## ᛗ Node repositories
 
@@ -58,8 +63,8 @@ This repository holds their shared audit tool and measurement scripts.
 
 | Repository | Card | ᚢ Unlock (primary paths) | ᚢᚡ Profile |
 |---|---|---|---|
-| [ᚠᚨᛁᚾᛟᚢ phainou](https://github.com/threnosgames/phainou) | RTX 3090 (GA102) | ×1.71–1.93, controls flat | `phainou-uv-v2` · 318.5 W |
-| [ᚺᛟᛊᛟᚾ hoson](https://github.com/threnosgames/hoson) | RTX 3060 (GA106) | ×1.73–2.05, controls flat | `hoson-uv-v1` · 149.6 W |
+| [ᚠᚨᛁᚾᛟᚢ phainou](https://github.com/threnosgames/phainou-rtx3090-unlock) | RTX 3090 (GA102) | ×1.71–1.93, controls flat | `phainou-uv-v2` · 318.5 W |
+| [ᚺᛟᛊᛟᚾ hoson](https://github.com/threnosgames/hoson-rtx3060-unlock) | RTX 3060 (GA106) | ×1.73–2.05, controls flat | `hoson-uv-v1` · 149.6 W |
 
 ## ⚙ Shared tools (`tools/`)
 
@@ -92,4 +97,4 @@ See the English section at the end of [README.md](README.md) for all options.
 MIT, see [LICENSE](LICENSE). nv-uefi-unlocker is a separate project under GPL-2.0 and is not part of this repository.
 
 ---
-**Threnos Games** · ᛊᛖᛁᚲᛁᛚᛟᛊ · github.com/threnosgames/seikilos
+**Threnos Games** · ᛊᛖᛁᚲᛁᛚᛟᛊ · github.com/threnosgames/seikilos-gpu-bench

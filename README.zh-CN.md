@@ -17,7 +17,7 @@
 
 | 符号 | 含义 |
 |:---:|---|
-| ᛊᛖᛁᚲᛁᛚᛟᛊ | 仓库：seikilos |
+| ᛊᛖᛁᚲᛁᛚᛟᛊ | 仓库：seikilos-gpu-bench |
 | ᚠᚨᛁᚾᛟᚢ | 节点 **phainou**（RTX 3090） |
 | ᚺᛟᛊᛟᚾ | 节点 **hoson**（RTX 3060） |
 | ᚢ | Tensor 解锁 |
@@ -44,12 +44,17 @@
 
 命名规则：`<节点>-<任务>-v<版本>`，全部小写，用连字符连接，例如 `phainou-uv-v2`。
 
-### ᛊ 名称由来
+## ᛟ 名称含义
 
-**塞基洛斯墓志铭**（Seikilos epitaph）是在土耳其艾登（古称特拉雷斯 Tralles）附近发现的一块墓碑，
-上面刻有现存最古老的、连同乐谱完整保存下来的歌曲（约公元 1 世纪）。歌词第一句是
-**Ὅσον ζῇς, φαίνου**（*hoson zēs, phainou*），意为"活着的时候，就要闪耀"。节点名称即取自这一句：
-**phainou**（"闪耀"）为大节点，**hoson**（"只要……时"）为小节点。
+三个仓库的名称都来自**塞基洛斯墓志铭**。这块墓碑发现于土耳其艾登（古城特拉勒斯附近），上面刻有现存最古老的完整歌曲及其乐谱（约公元 1 世纪）。歌曲第一句是 **Ὅσον ζῇς, φαίνου**（*hoson zēs, phainou*）："活着的时候，就要闪耀"。
+
+| 仓库 | 词语 | 含义 | 内容 |
+|---|---|---|---|
+| **seikilos-gpu-bench** ← | Seikilos | 立碑刻歌之人的名字 | GPU 测量与证据审计工具 |
+| [phainou-rtx3090-unlock](https://github.com/threnosgames/phainou-rtx3090-unlock) | φαίνου · phainou | "闪耀" | RTX 3090，性能更强的显卡 |
+| [hoson-rtx3060-unlock](https://github.com/threnosgames/hoson-rtx3060-unlock) | ὅσον · hoson | "只要……的时候；在……期间" | RTX 3060 |
+
+这些名称代表一种记录：测量、写下、留存。
 
 ## ᛗ 节点仓库
 
@@ -57,8 +62,8 @@
 
 | 仓库 | 显卡 | ᚢ 解锁（主要路径） | ᚢᚡ 配置 |
 |---|---|---|---|
-| [ᚠᚨᛁᚾᛟᚢ phainou](https://github.com/threnosgames/phainou) | RTX 3090（GA102） | ×1.71–1.93，对照路径持平 | `phainou-uv-v2` · 318.5 W |
-| [ᚺᛟᛊᛟᚾ hoson](https://github.com/threnosgames/hoson) | RTX 3060（GA106） | ×1.73–2.05，对照路径持平 | `hoson-uv-v1` · 149.6 W |
+| [ᚠᚨᛁᚾᛟᚢ phainou](https://github.com/threnosgames/phainou-rtx3090-unlock) | RTX 3090（GA102） | ×1.71–1.93，对照路径持平 | `phainou-uv-v2` · 318.5 W |
+| [ᚺᛟᛊᛟᚾ hoson](https://github.com/threnosgames/hoson-rtx3060-unlock) | RTX 3060（GA106） | ×1.73–2.05，对照路径持平 | `hoson-uv-v1` · 149.6 W |
 
 ## ⚙ 共用工具（`tools/`）
 
@@ -90,4 +95,4 @@
 MIT，见 [LICENSE](LICENSE)。nv-uefi-unlocker 是采用 GPL-2.0 的独立项目，不属于本仓库。
 
 ---
-**Threnos Games** · ᛊᛖᛁᚲᛁᛚᛟᛊ · github.com/threnosgames/seikilos
+**Threnos Games** · ᛊᛖᛁᚲᛁᛚᛟᛊ · github.com/threnosgames/seikilos-gpu-bench
