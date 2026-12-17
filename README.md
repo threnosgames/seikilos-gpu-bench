@@ -7,7 +7,7 @@
 
 # ᛊᛖᛁᚲᛁᛚᛟᛊ ░ seikilos
 
-**Threnos Games** · iki düğümlü GPU ayar ve kanıt deposu · *two-node GPU tuning & evidence repo*
+**Threnos Games** · GPU ölçüm ve kanıt denetimi · *GPU measurement and evidence audit*
 
 [![ci](https://github.com/threnosgames/seikilos/actions/workflows/ci.yml/badge.svg)](https://github.com/threnosgames/seikilos/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -60,77 +60,28 @@ sürece parla, hayat kısa" der. Depo adı oradan gelir: ölçülen, kayda geçe
 *The Seikilos epitaph, found near Tralles (Aydın, Türkiye), carries the oldest complete surviving
 song with its musical notation (c. 1st century AD). The repository is named after it.*
 
-## ᚢ Tensor kilidini açma · Unlock (`unlock/`)
+## ᛗ Düğüm depoları · Node repositories
 
-Ampere kartlarda (GA102, GA106) FP16/BF16/TF32 girdili ve **FP32 biriktirmeli** Tensor yolları
-fabrikada yarı hıza sınırlıdır. Açık kaynaklı **nv-uefi-unlocker** (GPL-2.0) bu sınırı açılışta,
-Windows başlamadan önce bir UEFI uygulamasıyla kaldırır. Bu depo o aracı **içermez**. Burada
-Threnos Games'in iki kartta yaptığı uygulamanın yöntemi, ölçüm araçları ve kanıtları var.
+Her kartın kilit açma sonuçları, undervolt profili ve ölçümleri kendi deposunda durur.
+Bu depo onların ortak denetim aracını ve ölçüm betiklerini taşır.
 
-| ᛊ | ᚠᚨᛁᚾᛟᚢ phainou · RTX 3090 | ᚺᛟᛊᛟᚾ hoson · RTX 3060 |
-|---|---|---|
-| ⌬ Yonga | GA102 | GA106 |
-| ᚢ Araç sürümü | nv-uefi-unlocker v2.2.1 | v2.1.11 (Ekim), v2.2.1 (iki kart, Aralık) |
-| ▓ fp16_fp32acc | 69,42 → 118,79 TF (×1,71) | 25,83 → 44,81 TF (×1,73) |
-| ▓ bf16_fp32acc | 69,35 → 129,48 TF (×1,87) | 25,57 → 49,37 TF (×1,93) |
-| ▓ tf32 | 33,79 → 65,31 TF (×1,93) | 12,26 → 25,08 TF (×2,05) |
-| ⟁ Kontrol yolları | ×0,99 / ×1,06 (düz) | ×1,01 / ×1,02 (düz) |
-| ✓ Hüküm | ayırt edici: EVET | ayırt edici: EVET |
+| Depo | Kart | ᚢ Kilit açma (asıl yollar) | ᚢᚡ Profil |
+|---|---|---|---|
+| [ᚠᚨᛁᚾᛟᚢ phainou](https://github.com/threnosgames/phainou) | RTX 3090 (GA102) | ×1,71–1,93, kontroller düz | `phainou-uv-v2` · 318,5 W |
+| [ᚺᛟᛊᛟᚾ hoson](https://github.com/threnosgames/hoson) | RTX 3060 (GA106) | ×1,73–2,05, kontroller düz | `hoson-uv-v1` · 149,6 W |
 
-**Nasıl uygulandı (özet):**
-1. ⌬ `unlock/tools/DONANIM_KONTROLU.cmd` ile salt-okunur donanım raporu alınır (Secure Boot, BitLocker, GPU kimliği).
-2. ▓ `unlock/tools/benchmark_baseline.py` ile **stok** GEMM ölçümü yapılır (cuBLAS, 4096³, 300 tur).
-3. ᚢ Resmî nv-uefi-unlocker sürümü bir USB belleğe, resmî belgesine göre hazırlanır. Kart açılışta USB'den onaylanır, sonra Windows açılır.
-4. ▓ Aynı betik aynı protokolle yeniden çalışır. İki kart için `unlock/tools/iki-kart-olcum.ps1` kullanılır.
-5. ✓ `python -m seikilos compare` stok ile kilitsiz ölçümü karşılaştırır. Kontrol yolları düz kalmazsa sonuç geçersiz sayılır.
+## ⚙ Ortak araçlar · Shared tools (`tools/`)
 
-**Bilinmesi gerekenler:**
-- ↺ **Kalıcı değildir.** VBIOS'a ya da flash belleğe yazılmaz. Her soğuk açılışta yeniden yapılır. USB'siz açılış ya da uyku (S3) kartı stoka döndürür. Geri dönüş: bilgisayarı kapat, aç.
-- ⚠ Kazanç **yalnız FP32 biriktirmeli Tensor işlerinde** görülür (bazı yapay zekâ ve hesap yükleri). Oyunlarda kazanç **yoktur**.
-- ⚠ Açılışı USB'siz otomatik yapma denemesinde bir kez `VIDEO_TDR_FAILURE (0x116)` çökmesi görüldü. Bu yüzden önerilen yol **elle, USB'den açılış**tır.
-- ⊘ Depoda NVIDIA firmware dosyaları, unlocker ikili dosyaları ve makineye özel açılış yedekleri **yoktur** ve eklenmeyecektir. Araçları yalnız resmî kaynaktan indir.
-- § Kendi riskinle uygula. Kart üreticinin garanti koşullarını kontrol et.
+| Dosya | Ne yapar |
+|---|---|
+| `tools/measure/DONANIM_KONTROLU.cmd`, `gpu_inventory.ps1` | ⌬ Salt-okunur donanım raporu (Secure Boot, BitLocker, GPU kimliği). Seri numaraları maskelenir. |
+| `tools/measure/benchmark_baseline.py` | ▓ cuBLAS GEMM ölçümü (5 yol, NVML telemetrisi). `SEIKILOS_NVML_INDEX` ile kart seçilir. Bilgisayar adı varsayılan olarak yazılmaz. |
+| `tools/measure/iki-kart-olcum.ps1` | ▓ İki kartı sırayla ölçer, her JSON'u `seikilos validate --strict` ile denetler. |
+| `tools/tuning/afterburner_profil.py` | ⟁ Kartın kendi stok eğrisinden MSI Afterburner `[Profile4]` üretir. |
+| `tools/tuning/uygula.ps1`, `geri_al.ps1` | ᚢᚡ Profili yedek alarak uygular, ↺ yedekten geri alır (yönetici). |
+| `tools/make-fixtures.js` | ⌬ Ölçüm JSON'larından kişisel alanları temizleyip fixture üretir. |
 
-## ᚢᚡ Ayar profilleri · Tuning profiles (`tuning/`)
-
-| Profil | Düğüm | ⟁ Eğri | ⚡ Güç | ≋ Fan | Durum |
-|---|---|---|---|---|---|
-| `phainou-uv-v2` | ᚠᚨᛁᚾᛟᚢ | stok eğri +105 MHz, **875 mV'ta 1800 MHz** tavan | %91 = 318,5 W | dokunulmaz (FanControl) | ✅ kalıcı, 14 Ara 2026 |
-| `hoson-uv-v1` | ᚺᛟᛊᛟᚾ | stok eğri +100 MHz, 1800 MHz tavan (~950 mV) | %88 = 149,6 W | dokunulmaz (FanControl) | ✅ kalıcı, 14 Ara 2026 |
-
-- `tuning/profiles/*.cfg`: MSI Afterburner `[Profile4]` bölümü. Fan alanları **boş**: Afterburner fana dokunmaz, fanları FanControl yönetir.
-- `tuning/profiles/*_vf.csv`: aynı eğrinin okunur hâli (mV, taban MHz, ofset, hedef MHz).
-- `tuning/scripts/afterburner_profil.py`: eğriyi kartın kendi `[Defaults]` eğrisinden üretir.
-- `tuning/scripts/uygula.ps1` / `geri_al.ps1`: yönetici PowerShell. ↺ geri alma kartları fabrika gücüne ve kayıtlı yedek profillere döndürür.
-
-> ⚠ Her kart farklıdır. Bu eğriler **bu iki kart** için ölçüldü. Başka kartta önce kısa FurMark ile kararlılığı ve ♨ sıcaklığı kontrol et. Sorumluluk kullanıcıdadır.
-
-## ⌬ Ölçümler · Measurements (14 Ara 2026)
-
-▓ FurMark 2 (Vulkan, 1900×1000) ve ▓ GTA oyun içi. ◴ ⚡ ♨ değerleri yük altındaki **son 60 saniyenin** ortalamasıdır; ♨max tüm koşunun en yükseğidir. Ham CSV'ler `tuning/measurements/raw/`, özet `tuning/measurements/summary.csv`.
-
-| Düğüm | Ayar | ▓ Yük | ♨max | ♨ son | ⚡ W | ◴ MHz | FurMark FPS |
-|---|---|---|---:|---:|---:|---:|---:|
-| ᚠᚨᛁᚾᛟᚢ | stok 350 W | FurMark, soğuk başlangıç | 75 | 73.8 | 349 | 1535 | 202 |
-| ᚠᚨᛁᚾᛟᚢ | v1 eğri 350 W (hatalı eğri) | FurMark 3 dk | 71 | 70.1 | 349 | 1385 | 186 |
-| ᚠᚨᛁᚾᛟᚢ | v2 eğri 350 W | FurMark 3 dk | 72 | 70.5 | 349 | 1590 | 201 |
-| ᚠᚨᛁᚾᛟᚢ | **phainou-uv-v2** (320 W adımı) | FurMark 3 dk | 69 | 69.0 | 319 | 1409 | **197** |
-| ᚠᚨᛁᚾᛟᚢ | v0 nvidia-smi 280 W + 1800 tavan | FurMark | 58 | 58.0 | 280 | 1138 | — |
-| ᚠᚨᛁᚾᛟᚢ | **phainou-uv-v2** | GTA oyun içi 5 dk | 54 | 51.9 | 193 | 1785 | — |
-| ᚠᚨᛁᚾᛟᚢ | **phainou-uv-v2** | GTA oyun içi 5 dk (2. koşu) | 55 | 51.3 | 186 | 1795 | — |
-| ᚺᛟᛊᛟᚾ | stok 170 W | FurMark, soğuk başlangıç | 67 | 67.0 | 170 | 1520 | —* |
-| ᚺᛟᛊᛟᚾ | **hoson-uv-v1** (150 W) | FurMark 3 dk | 57 | 56.1 | 150 | 1501 | **111** |
-| ᚺᛟᛊᛟᚾ | v1 eğri 160 W | FurMark 3 dk | 61 | 60.8 | 160 | 1551 | — |
-| ᚺᛟᛊᛟᚾ | v1 eğri 170 W | FurMark 3 dk | 64 | 64.0 | 170 | 1594 | 117 |
-| ᚺᛟᛊᛟᚾ | v0 nvidia-smi 150 W + 1800 tavan | FurMark | 57 | 56.7 | 150 | 1423 | — |
-
-\* Fabrika 170 W FurMark skor ekranı kayıtlı değil; karşılaştırma v1 eğri 170 W (117 FPS) ile.
-
-Özet · *Summary:*
-- ᚠᚨᛁᚾᛟᚢ: `phainou-uv-v2` fabrikaya göre **−%2,5 FPS**, **−30 W**, **−5 °C** (FurMark). Gerçek oyunda kart ~190 W'ta, ◴ 1785–1800 MHz tavanında, ♨ 55 °C altında kalır.
-- ᚺᛟᛊᛟᚾ: `hoson-uv-v1` 170 W'a göre **−%5 FPS**, **−20 W**, **−7 °C**.
-- v1 eğrisi hatalıydı (850 mV altı −250 MHz): güç sınırlı yükte stoktan düşük saat verdi. v2 bunu kartın stok eğrisinden üreterek düzeltti.
-- ≋ İki kartta da fanlar ayar boyunca değişmedi (FanControl profil özeti ölçüm öncesi ve sonrası aynı).
+⊘ Bu depoda NVIDIA firmware dosyaları, nv-uefi-unlocker (GPL-2.0) ikili dosyaları ve makineye özel açılış yedekleri yoktur.
 
 ---
 
@@ -318,7 +269,7 @@ rapor üretimi ve kişisel veri temizliği.
 - Ölçüm **yapmaz**; yalnız var olan ölçüm dosyalarını denetler.
 - Vendor firmware, imza, USB imajı veya özel anahtar **içermez**.
 - Bir unlock'un kalıcı olduğunu kanıtlamaz; yalnız verilen koşumların matematiğini denetler.
-- Oyun FPS'i veya LLM token/s hızını ölçmez (ayar ölçümleri `tuning/` altında, ayrı tutulur).
+- Oyun FPS'i veya LLM token/s hızını ölçmez (kart ölçümleri phainou ve hoson depolarında).
 
 ## ⚠ Yöntem sınırları
 
@@ -432,16 +383,6 @@ above the 100 TF default chosen for the RTX 3060. A two-card boot (3090 + 3060) 
 boot gave ×1.77–1.93 on the 3090 and ×1.87–2.10 on the 3060 (PCIe 3.0 x4) with flat
 control paths. The 3060 stock reference is the same card measured in October on
 another board and driver; seikilos reports the driver difference.
-
-### ᚢᚡ Tuning profiles (English)
-
-`tuning/` holds the two undervolt profiles running on the Threnos Games workstation since 14 Dec 2026.
-`phainou-uv-v2` (RTX 3090): stock V/F curve +105 MHz, capped at 1800 MHz from 875 mV, power limit 91 % (318.5 W).
-`hoson-uv-v1` (RTX 3060): stock curve +100 MHz, 1800 MHz cap, power limit 88 % (149.6 W).
-Fan fields are left empty so MSI Afterburner never touches the fans; FanControl owns them.
-FurMark: phainou −2.5 % FPS for −30 W and −5 °C vs stock; hoson −5 % FPS for −20 W and −7 °C vs 170 W.
-In-game (GTA, 5 min) phainou stays near 190 W, 1785–1800 MHz, under 55 °C.
-Raw nvidia-smi logs are in `tuning/measurements/raw/`. Every card differs: validate stability on your own hardware.
 
 ---
 **Threnos Games** · ᛊᛖᛁᚲᛁᛚᛟᛊ · github.com/threnosgames/seikilos

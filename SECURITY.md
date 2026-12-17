@@ -2,7 +2,7 @@
 
 ## What seikilos is
 
-> The `seikilos` Python package is read-only. The PowerShell scripts under `tuning/scripts/` are
+> The `seikilos` Python package is read-only. The PowerShell scripts under `tools/tuning/` are
 > different: they run as administrator and change MSI Afterburner profiles, power limits and a
 > logon task. Read them before running; `geri_al.ps1` restores the backup they take.
 
