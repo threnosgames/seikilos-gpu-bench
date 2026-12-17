@@ -64,7 +64,7 @@ This repository holds their shared audit tool and measurement scripts.
 | Repository | Card | ᚢ Unlock (primary paths) | ᚢᚡ Profile |
 |---|---|---|---|
 | [ᚠᚨᛁᚾᛟᚢ phainou](https://github.com/threnosgames/phainou-rtx3090-unlock) | RTX 3090 (GA102) | ×1.71–1.93, controls flat | `phainou-uv-v2` · 318.5 W |
-| [ᚺᛟᛊᛟᚾ hoson](https://github.com/threnosgames/hoson-rtx3060-unlock) | RTX 3060 (GA106) | ×1.73–2.05, controls flat | `hoson-uv-v1` · 149.6 W |
+| [ᚺᛟᛊᛟᚾ hoson](https://github.com/threnosgames/hoson-rtx3060-unlock) | RTX 3060 (GA106) | ×1.63–1.80 (TF32: no matched stock), controls flat | `hoson-uv-v1` · 149.6 W |
 
 ## ⚙ Shared tools (`tools/`)
 

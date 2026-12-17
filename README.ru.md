@@ -64,7 +64,7 @@
 | Репозиторий | Карта | ᚢ Разблокировка (основные пути) | ᚢᚡ Профиль |
 |---|---|---|---|
 | [ᚠᚨᛁᚾᛟᚢ phainou](https://github.com/threnosgames/phainou-rtx3090-unlock) | RTX 3090 (GA102) | ×1,71–1,93, контрольные без изменений | `phainou-uv-v2` · 318,5 Вт |
-| [ᚺᛟᛊᛟᚾ hoson](https://github.com/threnosgames/hoson-rtx3060-unlock) | RTX 3060 (GA106) | ×1,73–2,05, контрольные без изменений | `hoson-uv-v1` · 149,6 Вт |
+| [ᚺᛟᛊᛟᚾ hoson](https://github.com/threnosgames/hoson-rtx3060-unlock) | RTX 3060 (GA106) | ×1,63–1,80 (TF32: нет сопоставимого стока), контрольные без изменений | `hoson-uv-v1` · 149,6 Вт |
 
 ## ⚙ Общие инструменты (`tools/`)
 
