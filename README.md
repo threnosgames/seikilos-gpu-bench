@@ -15,6 +15,8 @@
 
 > Eski adı `gpuqa`. Eski adres buraya yönlenir. · *Formerly `gpuqa`; the old URL redirects here.*
 
+**ᛚ Dil · Language · 语言 · Язык:** Türkçe (bu sayfa) · [English](README.en.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md)
+
 ## ⌬ Sembol haritası · Symbol map
 
 | Sembol | Anlam | Meaning |
@@ -30,6 +32,13 @@
 | ▓ | yük (FurMark, oyun, GEMM) | load (FurMark, game, GEMM) |
 | ⟁ | V/F eğrisi | V/F curve |
 | ↺ | geri alma | rollback |
+| ᚢ | kilit açma (unlock) | unlock |
+| ᛊ | özellik | property |
+| ᛚ | dil | language |
+| ✓ | doğrulandı | verified |
+| ⊘ | içermez | not included |
+| ⚠ | uyarı | warning |
+| § | lisans / sorumluluk | license / liability |
 | ⌬ | ölçüm / kanıt | measurement / evidence |
 
 ## ᛗ Düğümler · Nodes
@@ -50,6 +59,37 @@ birlikte günümüze tam olarak ulaşmış en eski şarkı yazılıdır (yaklaş
 sürece parla, hayat kısa" der. Depo adı oradan gelir: ölçülen, kayda geçen ve yaşayan bir düzen.
 *The Seikilos epitaph, found near Tralles (Aydın, Türkiye), carries the oldest complete surviving
 song with its musical notation (c. 1st century AD). The repository is named after it.*
+
+## ᚢ Tensor kilidini açma · Unlock (`unlock/`)
+
+Ampere kartlarda (GA102, GA106) FP16/BF16/TF32 girdili ve **FP32 biriktirmeli** Tensor yolları
+fabrikada yarı hıza sınırlıdır. Açık kaynaklı **nv-uefi-unlocker** (GPL-2.0) bu sınırı açılışta,
+Windows başlamadan önce bir UEFI uygulamasıyla kaldırır. Bu depo o aracı **içermez**. Burada
+Threnos Games'in iki kartta yaptığı uygulamanın yöntemi, ölçüm araçları ve kanıtları var.
+
+| ᛊ | ᚠᚨᛁᚾᛟᚢ phainou · RTX 3090 | ᚺᛟᛊᛟᚾ hoson · RTX 3060 |
+|---|---|---|
+| ⌬ Yonga | GA102 | GA106 |
+| ᚢ Araç sürümü | nv-uefi-unlocker v2.2.1 | v2.1.11 (Ekim), v2.2.1 (iki kart, Aralık) |
+| ▓ fp16_fp32acc | 69,42 → 118,79 TF (×1,71) | 25,83 → 44,81 TF (×1,73) |
+| ▓ bf16_fp32acc | 69,35 → 129,48 TF (×1,87) | 25,57 → 49,37 TF (×1,93) |
+| ▓ tf32 | 33,79 → 65,31 TF (×1,93) | 12,26 → 25,08 TF (×2,05) |
+| ⟁ Kontrol yolları | ×0,99 / ×1,06 (düz) | ×1,01 / ×1,02 (düz) |
+| ✓ Hüküm | ayırt edici: EVET | ayırt edici: EVET |
+
+**Nasıl uygulandı (özet):**
+1. ⌬ `unlock/tools/DONANIM_KONTROLU.cmd` ile salt-okunur donanım raporu alınır (Secure Boot, BitLocker, GPU kimliği).
+2. ▓ `unlock/tools/benchmark_baseline.py` ile **stok** GEMM ölçümü yapılır (cuBLAS, 4096³, 300 tur).
+3. ᚢ Resmî nv-uefi-unlocker sürümü bir USB belleğe, resmî belgesine göre hazırlanır. Kart açılışta USB'den onaylanır, sonra Windows açılır.
+4. ▓ Aynı betik aynı protokolle yeniden çalışır. İki kart için `unlock/tools/iki-kart-olcum.ps1` kullanılır.
+5. ✓ `python -m seikilos compare` stok ile kilitsiz ölçümü karşılaştırır. Kontrol yolları düz kalmazsa sonuç geçersiz sayılır.
+
+**Bilinmesi gerekenler:**
+- ↺ **Kalıcı değildir.** VBIOS'a ya da flash belleğe yazılmaz. Her soğuk açılışta yeniden yapılır. USB'siz açılış ya da uyku (S3) kartı stoka döndürür. Geri dönüş: bilgisayarı kapat, aç.
+- ⚠ Kazanç **yalnız FP32 biriktirmeli Tensor işlerinde** görülür (bazı yapay zekâ ve hesap yükleri). Oyunlarda kazanç **yoktur**.
+- ⚠ Açılışı USB'siz otomatik yapma denemesinde bir kez `VIDEO_TDR_FAILURE (0x116)` çökmesi görüldü. Bu yüzden önerilen yol **elle, USB'den açılış**tır.
+- ⊘ Depoda NVIDIA firmware dosyaları, unlocker ikili dosyaları ve makineye özel açılış yedekleri **yoktur** ve eklenmeyecektir. Araçları yalnız resmî kaynaktan indir.
+- § Kendi riskinle uygula. Kart üreticinin garanti koşullarını kontrol et.
 
 ## ᚢᚡ Ayar profilleri · Tuning profiles (`tuning/`)
 

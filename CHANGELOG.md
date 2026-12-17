@@ -18,6 +18,10 @@ Format follows Keep a Changelog, and this project adheres to Semantic Versioning
 
 ### Added
 
+- `unlock/`: Tensor unlock method and tools for both nodes: `benchmark_baseline.py` (cuBLAS GEMM, multi-GPU telemetry,
+  hostname redacted by default), `iki-kart-olcum.ps1`, `gpu_inventory.ps1`, `DONANIM_KONTROLU.cmd`.
+  No NVIDIA firmware, unlocker binaries or boot backups are included.
+- README in four languages: Turkish, English (`README.en.md`), Simplified Chinese (`README.zh-CN.md`), Russian (`README.ru.md`).
 - `tuning/`: undervolt profiles `phainou-uv-v2` (stock curve +105 MHz, 1800 MHz from 875 mV,
   318.5 W) and `hoson-uv-v1` (+100 MHz, 1800 MHz cap, 149.6 W) as MSI Afterburner `[Profile4]`
   sections and readable V/F CSVs; profile generator; apply and rollback scripts.
