@@ -9,9 +9,9 @@
 
 **Threnos Games** · GPU 测量与证据审核
 
-**ᛚ 语言：** [Türkçe](README.md) · [English](README.en.md) · 简体中文（本页）· [Русский](README.ru.md)
+**ᛚ 语言：** [Türkçe](README.tr.md) · [English](README.md) · 简体中文（本页）· [Русский](README.ru.md)
 
-> 原名 `gpuqa`，旧地址会自动跳转到这里。完整参考文档为土耳其语版 [README.md](README.md)。
+> 原名 `gpuqa`，旧地址会自动跳转到这里。完整参考文档为土耳其语版 [README.tr.md](README.tr.md)。
 
 ## ⌬ 符号表
 
@@ -88,7 +88,7 @@
     python -m seikilos compare   --stok fixtures/stock.json --unlock fixtures/unlocked.json
     python -m unittest discover -s tests
 
-全部选项见 [README.md](README.md) 末尾的英文部分。
+全部选项见英文文档 [docs/METHODOLOGY.md](docs/METHODOLOGY.md)。
 
 ## § 许可证
 
